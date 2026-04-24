@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown Examens 2026 - Ruchuanho</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#050816;
+    color:white;
+    text-align:center;
+}
+
+/* TITLE */
+h1{
+    font-size:32px;
+    margin:20px;
+    background:linear-gradient(90deg,#00f2ff,#ff00ea);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+/* CARD */
+.container{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:25px;
+}
+
+.card{
+    width:90%;
+    max-width:350px;
+    padding:20px;
+    border-radius:20px;
+    background:#000;
+    position:relative;
+    box-shadow:0 0 20px rgba(0,255,255,0.3);
+}
+
+/* COUNTDOWN */
+.countdown{
+    display:flex;
+    justify-content:space-around;
+    margin-top:15px;
+}
+
+.box{
+    background:#0a0a0a;
+    padding:10px;
+    border-radius:10px;
+    min-width:60px;
+    box-shadow:0 0 10px rgba(0,255,255,0.3);
+}
+
+.box span{
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* COLORS */
+.blue{ box-shadow:0 0 25px #00f2ff;}
+.green{ box-shadow:0 0 25px #00ff88;}
+.orange{ box-shadow:0 0 25px #ff8800;}
+
+/* CIRCLE PROGRESS */
+.circle{
+    position:absolute;
+    left:10px;
+    top:10px;
+}
+
+svg{
+    transform:rotate(-90deg);
+}
+
+circle{
+    fill:none;
+    stroke-width:6;
+}
+
+.bg{
+    stroke:#222;
+}
+
+.progress{
+    stroke:#00f2ff;
+    stroke-dasharray:314;
+    stroke-dashoffset:314;
+    animation:progressAnim 3s linear infinite;
+}
+
+@keyframes progressAnim{
+    0%{stroke-dashoffset:314;}
+    100%{stroke-dashoffset:0;}
+}
+
+/* FOOTER */
+.footer{
+    margin:20px;
+    font-size:14px;
+    opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📚 Countdown Examens 2026</h1>
+
+<div class="container">
+
+<!-- EXAMEN BLANC -->
+<div class="card blue">
+<div class="circle">
+<svg width="80" height="80">
+<circle class="bg" cx="40" cy="40" r="30"/>
+<circle class="progress" cx="40" cy="40" r="30"/>
+</svg>
+</div>
+<h2>📝 Examen Blanc</h2>
+<div class="countdown" id="blanc"></div>
+</div>
+
+<!-- JIM COURSE -->
+<div class="card green">
+<div class="circle">
+<svg width="80" height="80">
+<circle class="bg" cx="40" cy="40" r="30"/>
+<circle class="progress" cx="40" cy="40" r="30" style="stroke:#00ff88"/>
+</svg>
+</div>
+<h2>🏃 JIM (Course)</h2>
+<div class="countdown" id="jim"></div>
+</div>
+
+<!-- BAC -->
+<div class="card orange">
+<div class="circle">
+<svg width="80" height="80">
+<circle class="bg" cx="40" cy="40" r="30"/>
+<circle class="progress" cx="40" cy="40" r="30" style="stroke:#ff8800"/>
+</svg>
+</div>
+<h2>🎓 BAC Officiel</h2>
+<div class="countdown" id="bac"></div>
+</div>
+
+</div>
+
+<div class="footer">
+🔥 Focus • Discipline • Réussite 🔥 <br>
+👑 Ruchuanho Boss
+</div>
+
+<script>
+function createCountdown(targetDate, elementId){
+    const now = new Date().getTime();
+    const gap = targetDate - now;
+
+    const d = Math.floor(gap / (1000*60*60*24));
+    const h = Math.floor((gap % (1000*60*60*24)) / (1000*60*60));
+    const m = Math.floor((gap % (1000*60*60)) / (1000*60));
+    const s = Math.floor((gap % (1000*60)) / 1000);
+
+    if(gap < 0){
+        document.getElementById(elementId).innerHTML = "🔥 EFA TONGA 🔥";
+    } else {
+        document.getElementById(elementId).innerHTML = `
+            <div class="box"><span>${d}</span><div>J</div></div>
+            <div class="box"><span>${h}</span><div>H</div></div>
+            <div class="box"><span>${m}</span><div>M</div></div>
+            <div class="box"><span>${s}</span><div>S</div></div>
+        `;
+    }
+}
+
+// DATES
+const blancDate = new Date("May 11, 2026 08:00:00").getTime();
+const jimDate = new Date("May 18, 2026 08:00:00").getTime();
+const bacDate = new Date("July 20, 2026 08:00:00").getTime();
+
+// LOOP
+setInterval(()=>{
+    createCountdown(blancDate, "blanc");
+    createCountdown(jimDate, "jim");
+    createCountdown(bacDate, "bac");
+},1000);
+</script>
+
+</body>
+</html>
